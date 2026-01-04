@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FITCLUB | 3D Fitness Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Custom 3D Logo Effect */
+        .logo-3d {
+            /* Text shadow creates a depth illusion */
+            text-shadow: 4px 4px 0 #ff0000, 8px 8px 0 #8b0000;
+        }
+        
+        /* Glassmorphism Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* 3D Tilt Effect for Program Cards and Trainers */
+        .card-3d-tilt {
+            transition: all 0.4s ease-out;
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+        }
+        .card-3d-tilt:hover {
+            /* Hover par halka sa rotation aur elevation (scale) */
+            transform: perspective(1000px) rotateY(3deg) rotateX(2deg) scale(1.03);
+            box-shadow: 0 15px 30px rgba(255, 0, 0, 0.5), 0 0 20px rgba(255, 80, 80, 0.3);
+            z-index: 10;
+        }
+
+        /* 3D image rotation for Trainers */
+        .trainer-image-3d {
+            transform: perspective(500px) rotateY(-5deg) rotateX(5deg);
+            transition: transform 0.5s ease-out, box-shadow 0.5s ease-out;
+            box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .trainer-image-3d:hover {
+            transform: perspective(500px) rotateY(0deg) rotateX(0deg) scale(1.05);
+            box-shadow: 0 0 40px rgba(255, 50, 50, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white font-sans overflow-x-hidden">
+
+    <nav class="flex justify-between items-center px-10 py-5 bg-black bg-opacity-80 fixed w-full z-50 shadow-2xl backdrop-blur-sm">
+        <h1 class="text-4xl font-extrabold text-red-500 logo-3d">FITCLUB</h1>
+        <ul class="hidden md:flex gap-8 text-lg font-medium">
+            <li class="hover:text-red-500 cursor-pointer transition duration-200">Home</li>
+            <li class="hover:text-red-500 cursor-pointer transition duration-200">Gallery</li>
+            <li class="hover:text-red-500 cursor-pointer transition duration-200">Trainers</li>
+            <li class="hover:text-red-500 cursor-pointer transition duration-200">BMI</li>
+            <li class="hover:text-red-500 cursor-pointer transition duration-200">Contact</li>
+        </ul>
+        <a href="#join" class="bg-red-600 px-4 py-2 rounded-lg hover:bg-red-700 transition duration-300 transform hover:scale-105">Join Now</a>
+    </nav>
+
+    <section class="h-screen bg-cover bg-center flex items-center justify-center text-center px-6 relative" style="background-image: url('https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg');">
+        <div class="absolute inset-0 bg-black/40"></div>
+        <div class="glass p-12 rounded-2xl shadow-2xl relative z-10 max-w-lg" data-aos="zoom-in" data-aos-duration="1000">
+            <h2 class="text-6xl font-extrabold mb-4 logo-3d text-white">TRANSFORM YOUR BODY</h2>
+            <p class="text-xl mb-8 text-gray-200">Join our premium gym and start your fitness journey today. Experience fitness in 3D!</p>
+            <a href="#join" class="bg-red-600 px-8 py-4 rounded-full text-xl font-semibold hover:bg-red-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-red-600/50">START TRAINING</a>
+        </div>
+    </section>
+
+    <section class="px-10 py-24 bg-gray-900">
+        <h2 class="text-5xl font-extrabold text-center mb-16 text-red-500" data-aos="fade-up">OUR ELITE PROGRAMS</h2>
+        <div class="grid md:grid-cols-3 gap-12 max-w-7xl mx-auto">
+
+            <div class="bg-gray-800 p-6 rounded-2xl shadow-2xl card-3d-tilt" data-aos="fade-up" data-aos-delay="100">
+                <div class="h-60 w-full overflow-hidden rounded-xl mb-4 border-2 border-red-700">
+                    <img src="https://images.unsplash.com/photo-1534872724459-3a23213491fc?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8ODExfHxneW18ZW58MHx8MHx8fDA%3D" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
+                </div>
+                <h3 class="text-3xl font-bold text-white">Strength Training</h3>
+                <p class="text-gray-400 mt-2 text-lg">Build muscle, gain strength, and push your limits with pro-level equipment.</p>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-2xl shadow-2xl card-3d-tilt" data-aos="fade-up" data-aos-delay="300">
+                <div class="h-60 w-full overflow-hidden rounded-xl mb-4 border-2 border-red-700">
+                    <img src="https://images.unsplash.com/photo-1541600383005-565c949cf777?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NTA2fHxneW18ZW58MHx8MHx8fDA%3D" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
+                </div>
+                <h3 class="text-3xl font-bold text-white">Cardio Program</h3>
+                <p class="text-gray-400 mt-2 text-lg">Boost stamina, burn calories, and improve heart health with advanced cardio tools.</p>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-2xl shadow-2xl card-3d-tilt" data-aos="fade-up" data-aos-delay="500">
+                <div class="h-60 w-full overflow-hidden rounded-xl mb-4 border-2 border-red-700">
+                    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGd5bXxlbnwwfHwwfHx8MA%3D%3D" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
+                </div>
+                <h3 class="text-3xl font-bold text-white">CrossFit Training</h3>
+                <p class="text-gray-400 mt-2 text-lg">High-intensity workouts designed to build endurance and full-body power.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="px-10 py-16 bg-gray-800">
+        <h2 class="text-4xl font-bold text-center mb-10 text-red-500" data-aos="fade-down">GYM GALLERY</h2>
+        <div class="grid md:grid-cols-3 gap-6 max-w-7xl mx-auto">
+             <div class="relative group overflow-hidden rounded-xl shadow-lg h-64" data-aos="zoom-in">
+                 <img src="https://images.pexels.com/photos/1954524/pexels-photo-1954524.jpeg" class="w-full h-full object-cover group-hover:scale-110 duration-500" />
+                 <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 duration-500">
+                     <p class="text-white text-xl font-semibold">Premium Gym Setup</p>
+                 </div>
+             </div>
+             <div class="relative group overflow-hidden rounded-xl shadow-lg h-64" data-aos="zoom-in" data-aos-delay="100">
+                <img src="https://images.pexels.com/photos/3823039/pexels-photo-3823039.jpeg" class="w-full h-full object-cover group-hover:scale-110 duration-500" />
+                <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 duration-500">
+                  <p class="text-white text-xl font-semibold">Cardio Training Zone</p>
+                </div>
+              </div>
+
+              <div class="relative group overflow-hidden rounded-xl shadow-lg h-64" data-aos="zoom-in" data-aos-delay="200">
+                <img src="https://images.pexels.com/photos/3253498/pexels-photo-3253498.jpeg" class="w-full h-full object-cover group-hover:scale-110 duration-500" />
+                <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 duration-500">
+                  <p class="text-white text-xl font-semibold">Strength Area</p>
+                </div>
+              </div>
+              
+              <div class="relative group overflow-hidden rounded-xl shadow-lg h-64" data-aos="zoom-in" data-aos-delay="300">
+                <img src="https://images.pexels.com/photos/7674481/pexels-photo-7674481.jpeg" class="w-full h-full object-cover group-hover:scale-110 duration-500" />
+                <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 duration-500">
+                  <p class="text-white text-xl font-semibold">Workout Machines</p>
+                </div>
+              </div>
+
+              <div class="relative group overflow-hidden rounded-xl shadow-lg h-64" data-aos="zoom-in" data-aos-delay="400">
+                <img src="https://images.pexels.com/photos/7031704/pexels-photo-7031704.jpeg" class="w-full h-full object-cover group-hover:scale-110 duration-500" />
+                <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 duration-500">
+                  <p class="text-white text-xl font-semibold">Fitness Class Area</p>
+                </div>
+              </div>
+
+              <div class="relative group overflow-hidden rounded-xl shadow-lg h-64" data-aos="zoom-in" data-aos-delay="500">
+                <img src="https://images.pexels.com/photos/416778/pexels-photo-416778.jpeg" class="w-full h-full object-cover group-hover:scale-110 duration-500" />
+                <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 duration-500">
+                  <p class="text-white text-xl font-semibold">Free Weight Section</p>
+                </div>
+              </div>
+        </div>
+    </section>
+
+    <section class="px-10 py-16 bg-gray-900">
+        <h2 class="text-4xl font-bold text-center mb-10 text-red-500" data-aos="fade-up">WHAT OUR MEMBERS SAY</h2>
+        <div class="max-w-4xl mx-auto overflow-hidden relative" data-aos="fade-up" data-aos-delay="200">
+            <div id="slider" class="flex transition-all duration-700">
+                <div class="min-w-full text-center bg-gray-800 p-10 rounded-xl shadow-2xl">
+                    <p class="text-gray-300 text-lg italic">“Best gym I’ve ever joined! Trainers are amazing and the atmosphere is electric.”</p>
+                    <h3 class="mt-4 text-red-500 font-bold text-xl">— Rohit Sharma</h3>
+                </div>
+                <div class="min-w-full text-center bg-gray-800 p-10 rounded-xl shadow-2xl">
+                    <p class="text-gray-300 text-lg italic">“Premium machines & excellent environment! My fitness journey changed here.”</p>
+                    <h3 class="mt-4 text-red-500 font-bold text-xl">— Priya Verma</h3>
+                </div>
+                <div class="min-w-full text-center bg-gray-800 p-10 rounded-xl shadow-2xl">
+                    <p class="text-gray-300 text-lg italic">“Value for money. The CrossFit classes are intense and 100% recommended.”</p>
+                    <h3 class="mt-4 text-red-500 font-bold text-xl">— Aditya Singh</h3>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Auto slide
+            let slide = 0;
+            setInterval(() => {
+                slide = (slide + 1) % 3;
+                document.getElementById("slider").style.transform = `translateX(-${slide * 100}%)`;
+            }, 3000);
+        </script>
+    </section>
+
+    <section class="px-10 py-16 bg-gray-800">
+        <h2 class="text-4xl font-bold text-center mb-12 text-red-500" data-aos="fade-down">MEET OUR EXPERT TRAINERS</h2>
+        <div class="grid md:grid-cols-3 gap-10 max-w-7xl mx-auto">
+            <div class="bg-gray-900 p-8 rounded-2xl text-center shadow-2xl card-3d-tilt" data-aos="flip-up">
+                <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-red-600">
+                    <img src="https://images.pexels.com/photos/5327526/pexels-photo-5327526.jpeg" class="w-full h-full object-cover trainer-image-3d" />
+                </div>
+                <h3 class="text-2xl font-bold text-white">John Carter</h3>
+                <p class="text-red-500 mt-1 text-lg">Strength Coach</p>
+                <p class="text-gray-400 mt-2">Certified in Advanced Weight Training.</p>
+            </div>
+            <div class="bg-gray-900 p-8 rounded-2xl text-center shadow-2xl card-3d-tilt" data-aos="flip-up" data-aos-delay="200">
+                <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-red-600">
+                    <img src="https://images.pexels.com/photos/7991953/pexels-photo-7991953.jpeg" class="w-full h-full object-cover trainer-image-3d" />
+                </div>
+                <h3 class="text-2xl font-bold text-white">Sara Wilson</h3>
+                <p class="text-red-500 mt-1 text-lg">Cardio Expert</p>
+                <p class="text-gray-400 mt-2">Specialist in endurance and HIIT protocols.</p>
+            </div>
+            <div class="bg-gray-900 p-8 rounded-2xl text-center shadow-2xl card-3d-tilt" data-aos="flip-up" data-aos-delay="400">
+                <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-red-600">
+                    <img src="https://images.pexels.com/photos/5327557/pexels-photo-5327557.jpeg" class="w-full h-full object-cover trainer-image-3d" />
+                </div>
+                <h3 class="text-2xl font-bold text-white">Michael Lee</h3>
+                <p class="text-red-500 mt-1 text-lg">CrossFit Trainer</p>
+                <p class="text-gray-400 mt-2">Level 3 CrossFit Certified Coach.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="py-20 px-10 bg-gray-900 text-center">
+        <h2 class="text-4xl font-bold mb-12 text-red-500" data-aos="fade-up">OUR ACHIEVEMENTS</h2>
+        <div class="grid md:grid-cols-4 gap-10 max-w-7xl mx-auto">
+            <div class="p-8 bg-gray-800 rounded-xl shadow-2xl" data-aos="fade-up">
+                <h3 class="text-6xl font-bold text-red-500 counter" data-target="1200">0</h3>
+                <p class="mt-2 text-xl font-semibold">Active Members</p>
+            </div>
+            <div class="p-8 bg-gray-800 rounded-xl shadow-2xl" data-aos="fade-up" data-aos-delay="200">
+                <h3 class="text-6xl font-bold text-red-500 counter" data-target="350">0</h3>
+                <p class="mt-2 text-xl font-semibold">Daily Visitors</p>
+            </div>
+            <div class="p-8 bg-gray-800 rounded-xl shadow-2xl" data-aos="fade-up" data-aos-delay="400">
+                <h3 class="text-6xl font-bold text-red-500 counter" data-target="45">0</h3>
+                <p class="mt-2 text-xl font-semibold">Expert Trainers</p>
+            </div>
+            <div class="p-8 bg-gray-800 rounded-xl shadow-2xl" data-aos="fade-up" data-aos-delay="600">
+                <h3 class="text-6xl font-bold text-red-500 counter" data-target="12">0</h3>
+                <p class="mt-2 text-xl font-semibold">Years Experience</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="bmi" class="py-20 px-10 bg-gray-800 text-center">
+        <h2 class="text-4xl font-bold mb-12 text-white" data-aos="fade-down">BMI CALCULATOR</h2>
+
+        <div class="max-w-2xl mx-auto glass p-12 rounded-3xl shadow-2xl border-red-500 border-opacity-30" data-aos="flip-up">
+            <input id="weight" type="number" placeholder="Enter Weight (kg)" class="w-full p-4 mb-5 rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500">
+            <input id="height" type="number" placeholder="Enter Height (cm)" class="w-full p-4 mb-6 rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500">
+            <button onclick="calculateBMI()" class="bg-red-600 w-full py-4 rounded-lg text-xl font-semibold hover:bg-red-700 transition-all duration-300 transform hover:scale-[1.02] shadow-lg shadow-red-600/40">CALCULATE BMI</button>
+            <h3 id="bmi-result" class="text-3xl font-extrabold mt-8 text-red-400"></h3>
+        </div>
+    </section>
+
+
+    <section id="join" class="px-10 py-16 bg-gray-900">
+        <div class="max-w-4xl mx-auto bg-gray-800 rounded-2xl p-10 shadow-3xl border border-red-500/30" data-aos="fade-up">
+            <h2 class="text-3xl font-bold mb-8 text-center text-red-600">JOIN FITCLUB — START YOUR TRANSFORMATION</h2>
+            <form id="membershipForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <input required name="name" type="text" placeholder="Full Name" class="p-4 rounded-lg bg-gray-900 text-white outline-none border border-gray-700 focus:border-red-500" />
+                <input required name="email" type="email" placeholder="Email Address" class="p-4 rounded-lg bg-gray-900 text-white outline-none border border-gray-700 focus:border-red-500" />
+                <input required name="phone" type="tel" placeholder="Phone Number" class="p-4 rounded-lg bg-gray-900 text-white outline-none border border-gray-700 focus:border-red-500" />
+                <select name="plan" class="p-4 rounded-lg bg-gray-900 text-white outline-none border border-gray-700 focus:border-red-500">
+                    <option value="monthly">Monthly - ₹999</option>
+                    <option value="quarterly">Quarterly - ₹2699</option>
+                    <option value="yearly">Yearly - ₹9999</option>
+                </select>
+                <textarea name="message" rows="4" placeholder="Tell us your goals (optional)" class="md:col-span-2 p-4 rounded-lg bg-gray-900 text-white outline-none border border-gray-700 focus:border-red-500"></textarea>
+
+                <div class="md:col-span-2 flex gap-4 items-center justify-between mt-4">
+                    <label class="flex items-center gap-2 text-gray-300 text-sm"><input type="checkbox" required class="accent-red-500 w-5 h-5" /> I accept terms & conditions</label>
+                    <button type="submit" class="px-8 py-3 bg-red-600 rounded-lg font-semibold hover:bg-red-700 transition-colors duration-300 transform hover:scale-105">SUBMIT APPLICATION</button>
+                </div>
+            </form>
+
+            <p id="formMsg" class="mt-6 text-center text-green-400 hidden font-bold">Thank you! Your application was received. We will contact you shortly.</p>
+        </div>
+    </section>
+
+    <section class="py-20 px-10 bg-cover bg-center relative overflow-hidden" style="background-image: url('https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg');">
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="glass p-12 max-w-3xl mx-auto rounded-3xl shadow-3xl text-center relative z-10" data-aos="fade-up" data-aos-duration="1500">
+            <h2 class="text-4xl font-extrabold mb-4 text-red-500 drop-shadow-lg">PREMIUM MEMBERSHIP</h2>
+            <p class="text-lg mb-8 font-medium text-white/80">Experience the best training environment with premium benefits: personalized coaching, priority class booking, and nutritional plans.</p>
+            <button class="bg-red-600 px-10 py-4 rounded-full text-xl font-semibold hover:bg-red-700 transition-all duration-300 transform hover:scale-105 shadow-xl shadow-red-600/50">GET PREMIUM ACCESS</button>
+        </div>
+    </section>
+
+    <a href="https://wa.me/911234567890" target="_blank" class="fixed bottom-8 right-8 bg-green-500 p-4 rounded-full shadow-2xl text-white text-3xl z-40 hover:bg-green-600 transition-colors duration-300 transform hover:scale-110">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.911C.15 5.183 5.182.049 11.205.049h.01c6.03 0 10.967 5.026 10.996 11.056.028 6.03-4.908 11.057-10.938 11.057-1.954 0-3.876-.531-5.504-1.488L.057 24zm6.597-3.807c1.327.818 2.868 1.258 4.417 1.258h.01c5.238 0 9.53-4.288 9.53-9.548 0-5.258-4.292-9.547-9.529-9.547-5.237 0-9.529 4.289-9.529 9.547 0 1.769.5 3.53 1.488 5.044l.702 1.139-1.127 4.103 4.114-1.102zm7.147-2.316c-.477-.233-.772-.37-.993-.37-1.144-.01-1.944-.666-2.613-1.636-.264-.383-.699-.817-.852-1.01-.153-.193-.3-.423-.3-.728s.13-.574.37-.812c.24-.239.528-.574.698-.772.17-.198.34-.37.528-.574.19-.203.39-.427.528-.574.204-.213.39-.526.39-.747 0-.398-.198-.567-.282-.676-.083-.11-.237-.264-.367-.393-.129-.128-.277-.282-.477-.473-.2-.187-.406-.383-.406-.772 0-.388.208-.771.282-.879.074-.108.232-.264.402-.453.17-.189.34-.37.528-.574.24-.239.463-.473.698-.574.238-.102.497-.158.756-.158.337 0 .666.084.975.337.309.252.666.702.855.918.188.216.402.483.528.676.128.192.257.406.37.589.113.18.232.393.367.625.13.23.277.518.36.756.085.238.128.497.128.756 0 .092-.006.183-.018.274-.012.091-.027.181-.044.271-.164.834-.698 2.378-1.527 3.652-.257.387-.574.653-.879.866-.309.213-.64.337-1.002.337z"/></svg>
+    </a>
+
+    <footer class="bg-black py-10 text-center border-t border-gray-700">
+        <h2 class="text-3xl font-extrabold text-red-500 logo-3d">FITCLUB GYM</h2>
+        <p class="text-gray-400 mt-2">© 2025 All Rights Reserved | Built with Tailwind CSS and 3D effects.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ once: true });</script>
+
+    <script>
+        const counters = document.querySelectorAll('.counter');
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    let target = +counter.getAttribute('data-target');
+                    let count = 0;
+                    let speed = target / 100;
+
+                    let update = () => {
+                        count += speed;
+                        if (count < target) {
+                            counter.textContent = Math.floor(count);
+                            requestAnimationFrame(update);
+                        } else {
+                            counter.textContent = target;
+                            observer.unobserve(counter); 
+                        }
+                    };
+                    update();
+                }
+            });
+        }, { threshold: 0.7 }); 
+
+        counters.forEach(counter => {
+            observer.observe(counter);
+        });
+    </script>
+
+    <script>
+        function calculateBMI() {
+            let w = document.getElementById('weight').value; // weight in kg
+            let h = document.getElementById('height').value; // height in cm
+            
+            // Validate inputs
+            if (!w || !h || isNaN(w) || isNaN(h) || w <= 0 || h <= 0) {
+                document.getElementById('bmi-result').innerText = "Please enter valid weight and height.";
+                return;
+            }
+            
+            let h_m = h / 100; // height in meters
+            let bmi = (w / (h_m * h_m)).toFixed(2);
+            
+            let status = '';
+            let color = 'text-white';
+
+            if (bmi < 18.5) {
+                status = 'Underweight';
+                color = 'text-yellow-400';
+            } else if (bmi >= 18.5 && bmi < 24.9) {
+                status = 'Healthy Weight';
+                color = 'text-green-400';
+            } else if (bmi >= 25 && bmi < 29.9) {
+                status = 'Overweight';
+                color = 'text-orange-500';
+            } else {
+                status = 'Obese';
+                color = 'text-red-500';
+            }
+
+            document.getElementById('bmi-result').className = `text-3xl font-extrabold mt-8 ${color}`;
+            document.getElementById('bmi-result').innerText = `Your BMI: ${bmi} (${status})`;
+        }
+    </script>
+</body>
+</html>
